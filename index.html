@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy 25th Birthday, Dina ✦</title>
+<meta name="description" content="A celebration of Dina's 25th birthday and five years of friendship.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ROOT / THEME VARIABLES
+   ============================================================ */
+:root{
+  --gold:        #cda86a;
+  --gold-soft:   #e7cd9a;
+  --gold-deep:   #a9824a;
+  --rose:        #c98a82;
+  --rose-soft:   #e4b7ae;
+
+  --ease:        cubic-bezier(.22,.61,.36,1);
+  --ease-soft:   cubic-bezier(.4,0,.2,1);
+
+  --maxw:        1180px;
+  --radius:      18px;
+}
+
+html[data-theme="dark"]{
+  --bg:          #0c0a09;
+  --bg-2:        #14110f;
+  --bg-3:        #1a1613;
+  --ink:         #f3ecdf;
+  --ink-dim:     rgba(243,236,223,.62);
+  --ink-faint:   rgba(243,236,223,.38);
+  --card:        rgba(255,255,255,.035);
+  --card-strong: rgba(255,255,255,.06);
+  --line:        rgba(205,168,106,.22);
+  --line-soft:   rgba(255,255,255,.08);
+  --shadow:      0 30px 60px -20px rgba(0,0,0,.6);
+  --overlay:     rgba(8,7,6,.78);
+}
+html[data-theme="light"]{
+  --bg:          #f7f1e6;
+  --bg-2:        #fbf7ee;
+  --bg-3:        #f1e8d6;
+  --ink:         #2a2118;
+  --ink-dim:     rgba(42,33,24,.68);
+  --ink-faint:   rgba(42,33,24,.42);
+  --card:        rgba(20,15,8,.035);
+  --card-strong: rgba(20,15,8,.06);
+  --line:        rgba(120,86,32,.25);
+  --line-soft:   rgba(20,15,8,.08);
+  --shadow:      0 30px 60px -25px rgba(60,40,10,.25);
+  --overlay:     rgba(247,241,230,.85);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Poppins',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .5s var(--ease-soft), color .5s var(--ease-soft);
+  cursor:default;
+}
+img{ max-width:100%; display:block; }
+button{ font-family:inherit; cursor:pointer; }
+::selection{ background:var(--gold); color:#1a1410; }
+
+h1,h2,h3{ font-family:'Playfair Display',serif; margin:0; font-weight:600; }
+.serif-i{ font-family:'Cormorant Garamond',serif; font-style:italic; }
+
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+section{ position:relative; }
+
+a{ color:inherit; }
+
+/* grain overlay */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:2;
+  pointer-events:none;
+  opacity:.05;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   PRELOADER
+   ============================================================ */
+#preloader{
+  position:fixed; inset:0; z-index:9999;
+  background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:18px;
+  transition:opacity .9s var(--ease), visibility .9s var(--ease);
+}
+#preloader.hide{ opacity:0; visibility:hidden; }
+.pre-ring{
+  width:54px; height:54px; border-radius:50%;
+  border:1px solid var(--line);
+  border-top-color:var(--gold);
+  animation:spin 1.1s linear infinite;
+}
+.pre-text{
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  letter-spacing:.12em; font-size:14px; color:var(--ink-dim);
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ============================================================
+   PROGRESS BAR + NAV
+   ============================================================ */
+#progress{
+  position:fixed; top:0; left:0; height:2px; width:0%;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--rose-soft));
+  z-index:500; transition:width .1s linear;
+}
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:400;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 32px; pointer-events:none;
+  mix-blend-mode:difference;
+}
+.topbar *{ pointer-events:auto; }
+.brand{
+  font-family:'Playfair Display',serif; letter-spacing:.18em;
+  font-size:13px; color:#f3ecdf; text-transform:uppercase;
+}
+#themeToggle{
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(243,236,223,.4);
+  background:transparent; color:#f3ecdf;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; transition:transform .4s var(--ease), background .3s;
+}
+#themeToggle:hover{ transform:rotate(20deg) scale(1.08); }
+
+/* ============================================================
+   CURSOR SPARKLE TRAIL
+   ============================================================ */
+.spark-dot{
+  position:fixed; z-index:300; pointer-events:none;
+  width:5px; height:5px; border-radius:50%;
+  background:var(--gold-soft);
+  box-shadow:0 0 8px 2px rgba(205,168,106,.55);
+  animation:spark-fade .9s ease-out forwards;
+}
+@keyframes spark-fade{
+  0%{ opacity:.9; transform:scale(1) translateY(0); }
+  100%{ opacity:0; transform:scale(.2) translateY(-18px); }
+}
+
+/* ============================================================
+   SECTION LABEL / HEADERS
+   ============================================================ */
+.eyebrow{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:18px;
+}
+.eyebrow::before,.eyebrow::after{
+  content:""; width:34px; height:1px; background:var(--line);
+}
+.section-title{
+  text-align:center;
+  font-size:clamp(32px,5vw,54px);
+  line-height:1.12;
+  margin-bottom:16px;
+}
+.section-sub{
+  text-align:center; max-width:560px; margin:0 auto;
+  color:var(--ink-dim); font-size:15.5px; line-height:1.8;
+  font-weight:300;
+}
+.section-pad{ padding:140px 0; }
+@media (max-width:720px){ .section-pad{ padding:96px 0; } }
+
+/* reveal-on-scroll */
+[data-reveal]{ opacity:0; transition:opacity 1s var(--ease), transform 1s var(--ease); }
+[data-reveal="up"]{ transform:translateY(46px); }
+[data-reveal="left"]{ transform:translateX(-50px); }
+[data-reveal="right"]{ transform:translateX(50px); }
+[data-reveal="zoom"]{ transform:scale(.92); }
+[data-reveal].revealed{ opacity:1; transform:none; }
+
+/* corner-frame decorative card */
+.frame{
+  position:relative;
+  border:1px solid var(--line);
+  background:var(--card);
+  border-radius:var(--radius);
+}
+.frame::before,.frame::after{
+  content:""; position:absolute; width:16px; height:16px;
+  border-top:1.5px solid var(--gold); border-left:1.5px solid var(--gold);
+  top:-1px; left:-1px;
+}
+.frame::after{
+  top:auto; left:auto; bottom:-1px; right:-1px;
+  border-top:none; border-left:none;
+  border-bottom:1.5px solid var(--gold); border-right:1.5px solid var(--gold);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 8%, rgba(205,168,106,.16), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(201,138,130,.10), transparent 60%),
+    var(--bg);
+}
+#starfield{ position:absolute; inset:0; z-index:0; }
+.spark{
+  position:absolute; border-radius:50%;
+  background:var(--gold-soft);
+  opacity:.5;
+  animation:twinkle linear infinite;
+}
+@keyframes twinkle{
+  0%,100%{ opacity:.15; transform:translateY(0) scale(1); }
+  50%{ opacity:.9; transform:translateY(-14px) scale(1.4); }
+}
+.hero-inner{ position:relative; z-index:2; padding:0 24px; }
+.hero-eyebrow{
+  font-size:13px; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--ink-dim); margin-bottom:22px;
+}
+#nameReveal{
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+  font-size:clamp(64px,15vw,168px);
+  line-height:.95;
+  background:linear-gradient(120deg,var(--gold-soft),var(--gold) 40%,var(--rose-soft) 75%,var(--gold-soft));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  letter-spacing:.01em;
+}
+#nameReveal .ch{
+  display:inline-block; opacity:0; transform:translateY(28px) rotate(4deg);
+  animation:nameIn .8s var(--ease) forwards;
+}
+@keyframes nameIn{ to{ opacity:1; transform:translateY(0) rotate(0); } }
+.hero-age{
+  margin-top:10px;
+  font-family:'Playfair Display',serif; font-weight:500;
+  font-size:clamp(20px,3vw,28px);
+  letter-spacing:.06em;
+  color:var(--ink);
+}
+.hero-age .num{ color:var(--gold); }
+.hero-tag{
+  margin:28px auto 0; max-width:480px;
+  color:var(--ink-dim); font-size:16px; line-height:1.9;
+}
+.hero-cta{
+  margin-top:46px; display:inline-flex; align-items:center; gap:12px;
+  padding:16px 34px; border-radius:999px;
+  border:1px solid var(--gold); background:transparent; color:var(--ink);
+  font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+  transition:background .4s var(--ease), color .4s var(--ease), letter-spacing .4s;
+  overflow:hidden; position:relative;
+}
+.hero-cta:hover{ background:var(--gold); color:#1a1410; letter-spacing:.2em; }
+.scroll-cue{
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:var(--ink-faint); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  z-index:2;
+}
+.scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--gold),transparent); animation:scrollLine 1.8s ease-in-out infinite; }
+@keyframes scrollLine{ 0%,100%{ transform:scaleY(1); opacity:.6;} 50%{ transform:scaleY(.4); opacity:1; } }
+
+/* ============================================================
+   INTRO QUOTE
+   ============================================================ */
+#intro{ padding:120px 0; text-align:center; }
+.intro-quote{
+  max-width:760px; margin:0 auto; padding:0 28px;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:500;
+  font-size:clamp(22px,3.4vw,34px); line-height:1.6;
+  color:var(--ink);
+}
+.intro-quote .accent{ color:var(--gold); }
+.intro-sign{ margin-top:26px; color:var(--ink-faint); font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{ max-width:920px; margin:70px auto 0; position:relative; padding:0 28px; }
+.timeline::before{
+  content:""; position:absolute; left:50%; top:0; bottom:0; width:1px;
+  background:linear-gradient(var(--line),var(--gold) 8%,var(--gold) 92%,var(--line));
+  transform:translateX(-50%);
+}
+@media (max-width:720px){ .timeline::before{ left:22px; } }
+
+.t-row{ position:relative; display:flex; margin-bottom:90px; }
+.t-row:last-child{ margin-bottom:0; }
+.t-row .t-card{ width:46%; }
+.t-row.right{ justify-content:flex-end; }
+.t-row.left .t-card{ margin-right:auto; text-align:right; }
+.t-row.right .t-card{ margin-left:auto; text-align:left; }
+.t-dot{
+  position:absolute; left:50%; top:14px; width:11px; height:11px; border-radius:50%;
+  background:var(--gold); transform:translateX(-50%);
+  box-shadow:0 0 0 5px var(--bg), 0 0 0 6px var(--line);
+}
+.t-num{
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px;
+  color:var(--gold); letter-spacing:.1em; margin-bottom:10px; display:block;
+}
+.t-card h3{ font-size:24px; margin-bottom:10px; }
+.t-card p{ color:var(--ink-dim); font-size:14.5px; line-height:1.8; margin:0 0 16px; }
+.t-photo{
+  width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px;
+  border:1px solid var(--line); filter:saturate(.94);
+}
+@media (max-width:720px){
+  .t-row, .t-row.right{ justify-content:flex-start; padding-left:50px; }
+  .t-row .t-card, .t-row.left .t-card, .t-row.right .t-card{ width:100%; text-align:left !important; margin:0; }
+  .t-dot{ left:22px; }
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  max-width:1040px; margin:64px auto 0; padding:0 28px;
+}
+.polaroid{
+  background:#fdfaf3; padding:14px 14px 46px; border-radius:4px;
+  box-shadow:0 18px 30px -10px rgba(0,0,0,.45);
+  transform:rotate(var(--rot,0deg));
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+  cursor:pointer; position:relative;
+}
+.polaroid:nth-child(1){ --rot:-3deg; }
+.polaroid:nth-child(2){ --rot:2deg; }
+.polaroid:nth-child(3){ --rot:-1.5deg; }
+.polaroid:nth-child(4){ --rot:3deg; }
+.polaroid:nth-child(5){ --rot:1.5deg; }
+.polaroid:nth-child(6){ --rot:-2.5deg; }
+.polaroid:nth-child(7){ --rot:2.5deg; }
+.polaroid:nth-child(8){ --rot:-1deg; }
+.polaroid:hover{ transform:rotate(0deg) translateY(-10px) scale(1.04); box-shadow:0 30px 44px -12px rgba(0,0,0,.55); z-index:5; }
+.polaroid img{ width:100%; aspect-ratio:1/1; object-fit:cover; filter:sepia(.08) saturate(1.05); }
+.polaroid figcaption{
+  position:absolute; bottom:12px; left:0; right:0; text-align:center;
+  font-family:'Cormorant Garamond',serif; font-style:italic; color:#3a2f22; font-size:13.5px;
+}
+@media (max-width:900px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:480px){ .gallery{ grid-template-columns:1fr 1fr; gap:14px; } .polaroid{ padding:8px 8px 34px; } }
+
+#lightbox{
+  position:fixed; inset:0; z-index:2000; background:var(--overlay);
+  display:flex; align-items:center; justify-content:center; padding:40px;
+  opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s;
+}
+#lightbox.open{ opacity:1; visibility:visible; }
+#lightbox img{ max-width:min(720px,90vw); max-height:80vh; border-radius:8px; box-shadow:0 40px 80px rgba(0,0,0,.6); }
+#lightbox .lb-close{
+  position:absolute; top:28px; right:32px; width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--line); background:transparent; color:var(--ink); font-size:18px;
+}
+
+/* ============================================================
+   REASONS
+   ============================================================ */
+.reasons{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+  max-width:1080px; margin:64px auto 0; padding:0 28px;
+}
+.reason-card{
+  padding:32px 22px; text-align:center; transition:transform .4s var(--ease), background .4s;
+}
+.reason-card:hover{ transform:translateY(-8px); background:var(--card-strong); }
+.reason-card .ico{ font-size:26px; display:inline-block; margin-bottom:16px; transition:transform .5s var(--ease); }
+.reason-card:hover .ico{ transform:scale(1.3); }
+.reason-card p{ font-size:14px; color:var(--ink-dim); line-height:1.7; margin:0; }
+.reason-card .rn{ display:block; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:13px; margin-bottom:10px; }
+@media (max-width:900px){ .reasons{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:480px){ .reasons{ grid-template-columns:1fr; } }
+
+/* ============================================================
+   MEMORIES CAROUSEL
+   ============================================================ */
+.carousel{ max-width:760px; margin:64px auto 0; padding:0 28px; }
+.car-frame{ position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); }
+.car-track{ display:flex; transition:transform .7s var(--ease); }
+.car-slide{ min-width:100%; position:relative; }
+.car-slide img{ width:100%; aspect-ratio:16/11; object-fit:cover; }
+.car-cap{
+  position:absolute; left:0; right:0; bottom:0; padding:26px 28px 22px;
+  background:linear-gradient(to top, rgba(0,0,0,.75), transparent);
+  color:#f3ecdf; font-size:14.5px; line-height:1.7;
+}
+.car-cap .car-num{ display:block; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold-soft); margin-bottom:6px; font-size:13px; }
+.car-nav{ display:flex; align-items:center; justify-content:center; gap:22px; margin-top:24px; }
+.car-btn{
+  width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent;
+  color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:16px;
+  transition:background .3s, color .3s, transform .3s;
+}
+.car-btn:hover{ background:var(--gold); color:#1a1410; transform:scale(1.08); }
+.car-dots{ display:flex; gap:8px; }
+.car-dot{ width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .3s, transform .3s; }
+.car-dot.active{ background:var(--gold); transform:scale(1.5); }
+
+/* ============================================================
+   SECRET LETTER
+   ============================================================ */
+#letter{ text-align:center; }
+.envelope-wrap{ display:flex; justify-content:center; margin:60px 0 10px; perspective:1400px; }
+.envelope{
+  width:300px; height:200px; position:relative; cursor:pointer;
+}
+.env-body{
+  position:absolute; inset:0; background:linear-gradient(160deg,var(--bg-3),var(--bg-2));
+  border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow);
+}
+.env-flap{
+  position:absolute; top:0; left:0; width:100%; height:50%;
+  background:linear-gradient(160deg,var(--bg-2),var(--bg-3));
+  border:1px solid var(--line); border-bottom:none;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top; transition:transform .9s var(--ease);
+  z-index:3;
+}
+.envelope.open .env-flap{ transform:rotateX(180deg); }
+.env-seal{
+  position:absolute; top:38%; left:50%; transform:translate(-50%,-50%);
+  width:46px; height:46px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold-deep));
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:#1a1410; z-index:4; box-shadow:0 6px 14px rgba(0,0,0,.4);
+  transition:opacity .4s, transform .4s;
+}
+.envelope.open .env-seal{ opacity:0; transform:translate(-50%,-50%) scale(.4); }
+.env-letter-peek{
+  position:absolute; left:8%; right:8%; bottom:6%; height:78%;
+  background:#fdfaf2; border-radius:4px 4px 0 0; z-index:2;
+  transition:transform .9s var(--ease) .1s;
+  transform:translateY(0%);
+}
+.envelope.open .env-letter-peek{ transform:translateY(-46%); }
+.env-hint{ margin-top:22px; color:var(--ink-faint); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; }
+
+#letterPaper{
+  max-width:600px; margin:46px auto 0; padding:48px 42px;
+  background:var(--bg-2); border:1px solid var(--line); border-radius:10px;
+  text-align:left; box-shadow:var(--shadow);
+  max-height:0; opacity:0; overflow:hidden;
+  transition:max-height 1s var(--ease), opacity 1s var(--ease), padding 1s var(--ease), margin 1s var(--ease);
+}
+#letterPaper.show{ max-height:900px; opacity:1; }
+#letterPaper p{ font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.85; color:var(--ink); margin:0 0 18px; }
+#letterPaper .sign{ font-style:italic; color:var(--gold); margin-top:8px; }
+.type-cursor{ display:inline-block; width:2px; background:var(--gold); margin-left:2px; animation:blink 1s step-end infinite; }
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* ============================================================
+   CAKE
+   ============================================================ */
+#cakeSection{ text-align:center; }
+.cake-stage{
+  position:relative; height:340px; display:flex; align-items:flex-end; justify-content:center;
+  margin:50px 0 36px;
+}
+.cake3{ position:relative; width:220px; }
+.tier{ position:relative; border-radius:8px; margin:0 auto; box-shadow:inset 0 -10px 16px rgba(0,0,0,.18), 0 10px 18px rgba(0,0,0,.25); }
+.tier.bottom{ width:220px; height:74px; background:linear-gradient(180deg,#6b3a26,#4f2a19); }
+.tier.top{ width:150px; height:58px; background:linear-gradient(180deg,#7a4530,#5a3220); margin-top:-4px; }
+.icing{ position:absolute; left:0; right:0; height:16px; border-radius:50px/12px; background:#f6ecd9; }
+.icing.b1{ top:-8px; } .icing.b2{ top:50px; opacity:.85; }
+.icing-top{ position:absolute; top:-8px; left:0; right:0; height:14px; border-radius:50px/10px; background:#f6ecd9; }
+.drip{ position:absolute; bottom:-10px; width:18px; height:22px; background:#f6ecd9; border-radius:0 0 50% 50%; }
+.candle-cake{ position:absolute; bottom:100%; width:6px; height:46px; border-radius:3px; background:linear-gradient(#fff,#f3e6c9); }
+.candle-cake .cflame{ position:absolute; bottom:100%; left:50%; transform:translateX(-50%); width:11px; height:18px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; background:radial-gradient(circle at 50% 30%,#fff7d8,#ffb22e 60%,#ff6a00); filter:blur(.2px); animation:flick 1.6s ease-in-out infinite; transform-origin:bottom center; }
+.candle-cake .cflame::after{ content:""; position:absolute; inset:0; border-radius:50%; box-shadow:0 0 14px 4px rgba(255,170,60,.55); }
+@keyframes flick{ 0%,100%{ transform:translateX(-50%) scale(1) rotate(-2deg); } 50%{ transform:translateX(-50%) scale(1.08) rotate(3deg); } }
+.cake3.blown .cflame{ opacity:0; animation:none; }
+.smoke{ position:absolute; bottom:100%; left:50%; width:8px; height:24px; background:linear-gradient(rgba(200,200,200,.5),transparent); border-radius:50%; opacity:0; transform:translateX(-50%); }
+.cake3.blown .smoke{ animation:smokeUp 1.6s ease-out forwards; }
+@keyframes smokeUp{ 0%{ transform:translateX(-50%) translateY(0) scale(.6); opacity:.7; } 100%{ transform:translateX(-50%) translateY(-40px) scale(1.6); opacity:0; } }
+
+.blow-btn{
+  padding:16px 38px; border-radius:999px; border:1px solid var(--gold); background:transparent;
+  color:var(--ink); font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+  transition:background .4s, color .4s;
+}
+.blow-btn:hover{ background:var(--gold); color:#1a1410; }
+.cake-msg{ margin-top:26px; font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:var(--gold); opacity:0; transform:translateY(10px); transition:opacity .6s, transform .6s; min-height:30px; }
+.cake-msg.show{ opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   25 CANDLES WALL
+   ============================================================ */
+#candleWallSection{ text-align:center; }
+.progress-label{ margin:8px 0 36px; color:var(--ink-dim); font-size:13.5px; letter-spacing:.06em; }
+.progress-label b{ color:var(--gold); }
+#candleWall{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:22px 14px;
+  max-width:520px; margin:0 auto; padding:0 16px;
+}
+.mini-candle{ background:transparent; border:none; padding:18px 0 6px; position:relative; display:flex; flex-direction:column; align-items:center; }
+.mini-candle .stick{ width:7px; height:34px; border-radius:2px; background:linear-gradient(var(--gold-soft),var(--gold-deep)); position:relative; }
+.mini-candle .mflame{
+  position:absolute; bottom:100%; left:50%; transform:translateX(-50%);
+  width:8px; height:13px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 30%,#fff7d8,#ffb22e 55%,#ff6a00);
+  animation:flick 1.4s ease-in-out infinite;
+  transition:opacity .25s, transform .25s;
+}
+.mini-candle .mflame::after{ content:""; position:absolute; inset:-3px; border-radius:50%; box-shadow:0 0 10px 3px rgba(255,170,60,.5); }
+.mini-candle.out .mflame{ opacity:0; transform:translateX(-50%) scale(.2); animation:none; }
+.mini-candle .msmoke{ position:absolute; bottom:100%; left:50%; width:6px; height:18px; background:linear-gradient(rgba(190,190,190,.55),transparent); border-radius:50%; opacity:0; transform:translateX(-50%); }
+.mini-candle.out .msmoke{ animation:smokeUp 1.2s ease-out forwards; }
+.mini-candle .mnum{ margin-top:8px; font-size:10px; color:var(--ink-faint); letter-spacing:.05em; }
+@media (max-width:600px){ #candleWall{ grid-template-columns:repeat(5,1fr); gap:16px 8px; } }
+
+#candleReveal{
+  max-width:560px; margin:46px auto 0; padding:40px 30px;
+  border-radius:var(--radius); border:1px solid var(--line); background:var(--card);
+  max-height:0; opacity:0; overflow:hidden;
+  transition:max-height 1s var(--ease), opacity 1s var(--ease), padding 1s;
+}
+#candleReveal.show{ max-height:400px; opacity:1; }
+#candleReveal h3{ font-size:24px; margin-bottom:10px; color:var(--gold); }
+#candleReveal p{ color:var(--ink-dim); font-size:14.5px; line-height:1.8; }
+.relight-btn{
+  margin-top:30px; background:none; border:none; color:var(--ink-faint);
+  font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+/* ============================================================
+   COUNTER
+   ============================================================ */
+#counterSection{ text-align:center; }
+.counter-box{ margin-top:36px; }
+#dayCount{
+  font-family:'Playfair Display',serif; font-weight:700;
+  font-size:clamp(56px,12vw,128px); line-height:1;
+  background:linear-gradient(120deg,var(--gold-soft),var(--gold),var(--rose-soft));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.counter-label{ margin-top:8px; color:var(--ink-dim); font-size:14px; letter-spacing:.16em; text-transform:uppercase; }
+
+/* ============================================================
+   FINAL
+   ============================================================ */
+#final{ text-align:center; padding-bottom:60px; }
+.final-photo{ width:100%; max-width:560px; margin:0 auto 50px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); }
+.final-photo img{ width:100%; aspect-ratio:5/4; object-fit:cover; }
+.final-text{ max-width:600px; margin:0 auto; font-family:'Playfair Display',serif; font-style:italic; font-weight:500; font-size:clamp(20px,3vw,28px); line-height:1.65; }
+.final-text .accent{ color:var(--gold); }
+.final-sign{ margin-top:30px; color:var(--ink-dim); font-size:14px; letter-spacing:.1em; }
+footer{ text-align:center; padding:40px 20px 50px; color:var(--ink-faint); font-size:12px; letter-spacing:.1em; }
+
+/* floating hearts/sparkles ambient layer (used across page) */
+.floaters{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.floater{ position:absolute; bottom:-40px; opacity:0; font-size:14px; color:var(--gold); animation:floatUp linear forwards; }
+@keyframes floatUp{
+  0%{ opacity:0; transform:translateY(0) translateX(0) rotate(0deg); }
+  10%{ opacity:.55; }
+  90%{ opacity:.4; }
+  100%{ opacity:0; transform:translateY(-110vh) translateX(var(--drift,20px)) rotate(180deg); }
+}
+
+/* confetti canvas */
+#confettiCanvas{ position:fixed; inset:0; z-index:3000; pointer-events:none; }
+
+/* generic divider */
+.divider{ width:1px; height:60px; margin:0 auto; background:linear-gradient(var(--line),transparent); }
+
+@media (max-width:600px){
+  .wrap{ padding:0 20px; }
+}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pre-ring"></div><div class="pre-text">preparing something special</div></div>
+<div id="progress"></div>
+<canvas id="confettiCanvas"></canvas>
+<div class="floaters" id="floaters"></div>
+
+<div class="topbar">
+  <div class="brand">Dina · XXV</div>
+  <button id="themeToggle" aria-label="Toggle theme">☾</button>
+</div>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div id="starfield"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A small celebration for</div>
+    <h1 id="nameReveal"></h1>
+    <div class="hero-age">Turns <span class="num">Twenty&#8209;Five</span> Today</div>
+    <p class="hero-tag">Five years of friendship, a hundred inside jokes, and one very long overdue thank you — all wrapped into one page, just for you.</p>
+    <a href="#intro" class="hero-cta">Begin the Celebration</a>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section id="intro">
+  <div class="wrap" data-reveal="up">
+    <p class="intro-quote">"Some friendships are loud, some are quiet — <span class="accent">ours has always been a little bit of both,</span> and I wouldn't trade either side of it for anything."</p>
+    <div class="intro-sign">— five years in, and counting</div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section id="timeline-section" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">The Story So Far</div>
+    <h2 class="section-title" data-reveal="up">Five Years, <span class="serif-i">In Chapters</span></h2>
+    <p class="section-sub" data-reveal="up">A loose timeline of how two people became the kind of friends who don't need a reason to show up.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="t-row left">
+      <div class="t-dot"></div>
+      <div class="t-card frame" data-reveal="left">
+        <span class="t-num">Chapter I</span>
+        <h3>Casual Beginnings</h3>
+        <p>Before the inside jokes and the group chats, it was just two people who got along a little too easily.</p>
+        <img class="t-photo" src="" data-photo="p5" alt="Casual beginnings">
+      </div>
+    </div>
+    <div class="t-row right">
+      <div class="t-dot"></div>
+      <div class="t-card frame" data-reveal="right">
+        <span class="t-num">Chapter II</span>
+        <h3>Random Adventures</h3>
+        <p>Somehow even a furniture store turned into an event — proof that the company always mattered more than the plan.</p>
+        <img class="t-photo" src="" data-photo="p8" alt="Random adventures">
+      </div>
+    </div>
+    <div class="t-row left">
+      <div class="t-dot"></div>
+      <div class="t-card frame" data-reveal="left">
+        <span class="t-num">Chapter III</span>
+        <h3>Loud Nights, Louder Laughs</h3>
+        <p>Festivals, crowds, way too much noise — and somehow, always finding each other first.</p>
+        <img class="t-photo" src="" data-photo="p7" alt="Loud nights">
+      </div>
+    </div>
+    <div class="t-row right">
+      <div class="t-dot"></div>
+      <div class="t-card frame" data-reveal="right">
+        <span class="t-num">Chapter IV</span>
+        <h3>Dressed Up &amp; Still Goofy</h3>
+        <p>Doesn't matter how put-together the outfit is — the poses never get any less ridiculous. Wouldn't have it any other way.</p>
+        <img class="t-photo" src="" data-photo="p2" alt="Dressed up">
+      </div>
+    </div>
+    <div class="t-row left">
+      <div class="t-dot"></div>
+      <div class="t-card frame" data-reveal="left">
+        <span class="t-num">Chapter V</span>
+        <h3>Here &amp; Now</h3>
+        <p>Five years later, still making memories — and somehow they keep getting better.</p>
+        <img class="t-photo" src="" data-photo="p3" alt="Here and now">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery-section" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">In Frame</div>
+    <h2 class="section-title" data-reveal="up">A Few <span class="serif-i">Favorites</span></h2>
+    <p class="section-sub" data-reveal="up">Click any photo for a closer look.</p>
+  </div>
+  <div class="gallery" id="galleryGrid"></div>
+</section>
+
+<!-- ================= REASONS ================= -->
+<section id="reasons-section" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">Just A Few</div>
+    <h2 class="section-title" data-reveal="up">Reasons You're <span class="serif-i">One of a Kind</span></h2>
+    <p class="section-sub" data-reveal="up">There are far more than eight — but we had to stop somewhere.</p>
+  </div>
+  <div class="reasons" id="reasonsGrid"></div>
+</section>
+
+<!-- ================= MEMORIES CAROUSEL ================= -->
+<section id="memories-section" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">Replay</div>
+    <h2 class="section-title" data-reveal="up">Memories on <span class="serif-i">Loop</span></h2>
+  </div>
+  <div class="carousel" data-reveal="zoom">
+    <div class="car-frame">
+      <div class="car-track" id="carTrack"></div>
+    </div>
+    <div class="car-nav">
+      <button class="car-btn" id="carPrev">‹</button>
+      <div class="car-dots" id="carDots"></div>
+      <button class="car-btn" id="carNext">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECRET LETTER ================= -->
+<section id="letter" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">For Your Eyes Only</div>
+    <h2 class="section-title" data-reveal="up">A Little <span class="serif-i">Secret</span></h2>
+    <p class="section-sub" data-reveal="up">There's a letter inside. Open it whenever you're ready.</p>
+
+    <div class="envelope-wrap" data-reveal="zoom">
+      <div class="envelope" id="envelope">
+        <div class="env-body"></div>
+        <div class="env-letter-peek"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">✦</div>
+      </div>
+    </div>
+    <div class="env-hint">tap the envelope</div>
+
+    <div id="letterPaper">
+      <p id="letterText"></p>
+      <p class="sign" id="letterSign" style="display:none;">— always your friend</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAKE ================= -->
+<section id="cakeSection" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">Make A Wish</div>
+    <h2 class="section-title" data-reveal="up">One Cake, <span class="serif-i">One Wish</span></h2>
+    <p class="section-sub" data-reveal="up">Close your eyes, make it count, then blow.</p>
+  </div>
+  <div class="cake-stage" data-reveal="zoom">
+    <div class="cake3" id="cake3">
+      <div class="candle-cake" style="left:107px;"><div class="cflame"></div><div class="smoke"></div></div>
+      <div class="candle-cake" style="left:80px;"><div class="cflame"></div><div class="smoke"></div></div>
+      <div class="candle-cake" style="left:134px;"><div class="cflame"></div><div class="smoke"></div></div>
+      <div class="tier top">
+        <div class="icing-top"></div>
+      </div>
+      <div class="tier bottom">
+        <div class="icing b1"></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;">
+    <button class="blow-btn" id="blowBtn">Blow Out the Candles</button>
+    <div class="cake-msg" id="cakeMsg">Happy Birthday, Dina 🎂✨</div>
+  </div>
+</section>
+
+<!-- ================= 25 CANDLES ================= -->
+<section id="candleWallSection" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">25 Little Wishes</div>
+    <h2 class="section-title" data-reveal="up">Light Them Up, <span class="serif-i">Then Blow</span></h2>
+    <p class="section-sub" data-reveal="up">Tap every candle. One last surprise waits at the end.</p>
+    <p class="progress-label"><b id="blownCount">0</b> / 25 candles blown out</p>
+  </div>
+  <div id="candleWall"></div>
+  <div id="candleReveal">
+    <h3>That's all 25 🎉</h3>
+    <p>Happy 25th Birthday, Dina — here's to a year as bright as every one of those tiny flames, and to many, many more we get to light together.</p>
+    <button class="relight-btn" id="relightBtn">relight them all</button>
+  </div>
+</section>
+
+<!-- ================= COUNTER ================= -->
+<section id="counterSection" class="section-pad">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal="up">Since We Met</div>
+    <h2 class="section-title" data-reveal="up">Years In The <span class="serif-i">Making</span></h2>
+    <div class="counter-box" data-reveal="zoom">
+      <div id="dayCount">0</div>
+      <div class="counter-label">days of friendship &amp; counting</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="final" class="section-pad">
+  <div class="wrap">
+    <div class="final-photo frame" data-reveal="zoom">
+      <img src="" data-photo="p4" alt="Together">
+    </div>
+    <p class="final-text" data-reveal="up">No matter how many birthdays come and go, I hope I get to keep celebrating <span class="accent">every single one</span> with you. Here's to twenty&#8209;five, Dina.</p>
+    <div class="final-sign" data-reveal="up">with love and gratitude — your friend, always</div>
+  </div>
+</section>
+
+<footer>made with care, for Dina's 25th ✦ 2026</footer>
+
+<script src="photos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
